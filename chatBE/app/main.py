@@ -13,6 +13,9 @@ ALLOWED_ORIGINS = [
     "https://chatsystem-fe.vercel.app",
 ]
 
+# Vercel preview/branch URLs change per deployment but share the account suffix
+ALLOWED_ORIGIN_REGEX = r"https://[a-z0-9-]+-jp-b615\.vercel\.app"
+
 app = FastAPI(
     title="Chat System API",
     description="Backend API for a real-time chat application.",
@@ -23,6 +26,7 @@ app = FastAPI(
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=ALLOWED_ORIGIN_REGEX,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
